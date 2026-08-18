@@ -1,1428 +1,271 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Smart Warehouse Operations</title>
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    font-family:Arial,Helvetica,sans-serif;
-    background:#f4f7fb;
-    color:#172033;
-}
-
-/* ===== SIDEBAR ===== */
-
-.sidebar{
-    position:fixed;
-    left:0;
-    top:0;
-    bottom:0;
-    width:245px;
-    background:#101827;
-    color:white;
-    padding:25px 16px;
-}
-
-.logo{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:0 10px 30px;
-}
-
-.logo-icon{
-    width:43px;
-    height:43px;
-    border-radius:11px;
-    background:#2563eb;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:22px;
-}
-
-.logo h2{
-    font-size:18px;
-}
-
-.logo p{
-    color:#8994a7;
-    font-size:10px;
-    margin-top:3px;
-}
-
-.menu-title{
-    color:#667085;
-    font-size:9px;
-    letter-spacing:1px;
-    margin:20px 10px 8px;
-}
-
-.menu a{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:12px;
-    margin-bottom:4px;
-    color:#aeb7c7;
-    text-decoration:none;
-    border-radius:8px;
-    font-size:13px;
-}
-
-.menu a:hover,
-.menu a.active{
-    background:#1d2939;
-    color:white;
-}
-
-.menu a span{
-    margin-left:auto;
-    background:#334155;
-    padding:3px 7px;
-    border-radius:15px;
-    font-size:9px;
-}
-
-.menu a span.red{
-    background:#7f1d1d;
-    color:#fecaca;
-}
-
-.online{
-    position:absolute;
-    bottom:25px;
-    left:25px;
-    color:#9ca3af;
-    font-size:11px;
-}
-
-.online i{
-    display:inline-block;
-    width:7px;
-    height:7px;
-    background:#22c55e;
-    border-radius:50%;
-    margin-right:5px;
-}
-
-
-/* ===== MAIN ===== */
-
-.main{
-    margin-left:245px;
-}
-
-.topbar{
-    height:85px;
-    background:white;
-    border-bottom:1px solid #e5e9ef;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:0 32px;
-}
-
-.topbar h1{
-    font-size:22px;
-}
-
-.topbar p{
-    color:#8993a4;
-    font-size:11px;
-    margin-top:4px;
-}
-
-.user{
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-
-.avatar{
-    width:38px;
-    height:38px;
-    border-radius:50%;
-    background:#dbeafe;
-    color:#2563eb;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-weight:bold;
-    font-size:11px;
-}
-
-.user strong{
-    font-size:11px;
-    display:block;
-}
-
-.user small{
-    color:#8993a4;
-    font-size:9px;
-}
-
-
-/* ===== CONTENT ===== */
-
-.content{
-    padding:28px 32px;
-}
-
-
-/* ===== STATS ===== */
-
-.stats{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:18px;
-    margin-bottom:20px;
-}
-
-.stat{
-    background:white;
-    border:1px solid #e5e9ef;
-    border-radius:13px;
-    padding:19px;
-    display:flex;
-    align-items:center;
-    gap:14px;
-}
-
-.stat-icon{
-    width:46px;
-    height:46px;
-    border-radius:11px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:20px;
-}
-
-.blue{
-    background:#eff6ff;
-    color:#2563eb;
-}
-
-.purple{
-    background:#f5f3ff;
-    color:#7c3aed;
-}
-
-.orange{
-    background:#fff7ed;
-    color:#ea580c;
-}
-
-.red{
-    background:#fef2f2;
-    color:#dc2626;
-}
-
-.stat p{
-    color:#8993a4;
-    font-size:10px;
-}
-
-.stat h2{
-    font-size:24px;
-    margin:3px 0;
-}
-
-.green-text{
-    color:#16a34a;
-    font-size:9px;
-}
-
-.red-text{
-    color:#dc2626;
-    font-size:9px;
-}
-
-.orange-text{
-    color:#ea580c;
-    font-size:9px;
-}
-
-
-/* ===== SMART DECISION ===== */
-
-.decision{
-    background:white;
-    border:1px solid #e3e8ef;
-    border-radius:14px;
-    margin-bottom:20px;
-    overflow:hidden;
-}
-
-.decision-header{
-    padding:16px 20px;
-    border-bottom:1px solid #edf0f4;
-    display:flex;
-    justify-content:space-between;
-}
-
-.decision-title{
-    display:flex;
-    gap:12px;
-    align-items:center;
-}
-
-.ai{
-    width:40px;
-    height:40px;
-    border-radius:10px;
-    background:#eef2ff;
-    color:#4f46e5;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:19px;
-}
-
-.decision-title h3{
-    font-size:14px;
-}
-
-.decision-title p{
-    font-size:10px;
-    color:#8993a4;
-    margin-top:3px;
-}
-
-.live{
-    color:#16a34a;
-    font-size:9px;
-    font-weight:bold;
-}
-
-.live i{
-    display:inline-block;
-    width:6px;
-    height:6px;
-    background:#22c55e;
-    border-radius:50%;
-}
-
-.decision-body{
-    padding:19px 20px;
-}
-
-.warning-label{
-    color:#dc2626;
-    font-size:9px;
-    font-weight:bold;
-}
-
-.decision-body h3{
-    font-size:15px;
-    margin:7px 0;
-}
-
-.decision-body p{
-    color:#7b8494;
-    font-size:10px;
-}
-
-.recommendation{
-    margin-top:16px;
-    padding:15px;
-    background:#f5f7ff;
-    border:1px solid #dfe5ff;
-    border-radius:10px;
-    display:flex;
-    align-items:center;
-    gap:13px;
-}
-
-.idea{
-    width:38px;
-    height:38px;
-    border-radius:9px;
-    background:#e0e7ff;
-    color:#4f46e5;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:18px;
-}
-
-.recommendation-text{
-    flex:1;
-}
-
-.recommendation-text span{
-    color:#6366f1;
-    font-size:8px;
-    font-weight:bold;
-}
-
-.recommendation-text h4{
-    font-size:12px;
-    margin:4px 0;
-}
-
-.recommendation-text p{
-    font-size:9px;
-    line-height:1.5;
-}
-
-.btn{
-    background:#2563eb;
-    color:white;
-    border:none;
-    padding:9px 13px;
-    border-radius:7px;
-    font-size:10px;
-    cursor:pointer;
-}
-
-.btn:hover{
-    background:#1d4ed8;
-}
-
-
-/* ===== GRID ===== */
-
-.grid{
-    display:grid;
-    grid-template-columns:2fr 1fr;
-    gap:18px;
-    margin-bottom:20px;
-}
-
-.card{
-    background:white;
-    border:1px solid #e5e9ef;
-    border-radius:13px;
-    overflow:hidden;
-}
-
-.card-header{
-    padding:18px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.card-header h3{
-    font-size:13px;
-}
-
-.card-header p{
-    color:#8993a4;
-    font-size:9px;
-    margin-top:3px;
-}
-
-.view{
-    color:#2563eb;
-    font-size:9px;
-}
-
-
-/* ===== TABLE ===== */
-
-table{
-    width:100%;
-    border-collapse:collapse;
-}
-
-th{
-    background:#fafbfc;
-    color:#8993a4;
-    text-align:left;
-    padding:10px 17px;
-    font-size:9px;
-}
-
-td{
-    border-top:1px solid #f0f2f5;
-    padding:12px 17px;
-    font-size:10px;
-}
-
-.priority,
-.status{
-    padding:4px 7px;
-    border-radius:20px;
-    font-size:8px;
-    font-weight:bold;
-}
-
-.urgent{
-    background:#fee2e2;
-    color:#dc2626;
-}
-
-.high{
-    background:#ffedd5;
-    color:#c2410c;
-}
-
-.normal{
-    background:#f3f4f6;
-    color:#4b5563;
-}
-
-.picking{
-    background:#dbeafe;
-    color:#2563eb;
-}
-
-.packed{
-    background:#ede9fe;
-    color:#7c3aed;
-}
-
-.pending{
-    background:#fef3c7;
-    color:#b45309;
-}
-
-.shipped{
-    background:#dcfce7;
-    color:#15803d;
-}
-
-
-/* ===== ALERTS ===== */
-
-.alert{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:14px 18px;
-    border-top:1px solid #f0f2f5;
-}
-
-.alert-icon{
-    width:34px;
-    height:34px;
-    border-radius:8px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-.alert h4{
-    font-size:10px;
-}
-
-.alert p{
-    color:#8993a4;
-    font-size:9px;
-    margin-top:3px;
-}
-
-.alert-red{
-    background:#fee2e2;
-    color:#dc2626;
-}
-
-.alert-orange{
-    background:#ffedd5;
-    color:#ea580c;
-}
-
-.alert-yellow{
-    background:#fef3c7;
-    color:#ca8a04;
-}
-
-
-/* ===== WORKFLOW ===== */
-
-.workflow{
-    margin-bottom:20px;
-}
-
-.steps{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:25px 10px 30px;
-}
-
-.step{
-    text-align:center;
-    color:#a0a8b5;
-}
-
-.step-circle{
-    width:40px;
-    height:40px;
-    border-radius:50%;
-    border:2px solid #e2e6ec;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin:auto auto 7px;
-    font-size:12px;
-}
-
-.step.done .step-circle,
-.step.active .step-circle{
-    background:#2563eb;
-    color:white;
-    border-color:#2563eb;
-}
-
-.step.active{
-    color:#2563eb;
-}
-
-.step span{
-    font-size:8px;
-}
-
-.line{
-    width:50px;
-    height:2px;
-    background:#e5e7eb;
-    margin:0 10px 23px;
-}
-
-.line.done{
-    background:#2563eb;
-}
-
-
-/* ===== BOTTOM ===== */
-
-.bottom{
-    display:grid;
-    grid-template-columns:1fr 1fr 1fr;
-    gap:18px;
-}
-
-.health{
-    padding:0 20px 20px;
-}
-
-.health-row{
-    display:flex;
-    justify-content:space-between;
-    font-size:9px;
-    margin-top:10px;
-}
-
-.bar{
-    height:6px;
-    background:#edf0f4;
-    border-radius:20px;
-    margin-top:5px;
-}
-
-.bar div{
-    height:100%;
-    border-radius:20px;
-}
-
-.green-bar{
-    background:#22c55e;
-}
-
-.orange-bar{
-    background:#f59e0b;
-}
-
-.red-bar{
-    background:#ef4444;
-}
-
-.insight{
-    margin:0 18px 18px;
-    padding:14px;
-    background:#fff7ed;
-    border:1px solid #fed7aa;
-    border-radius:9px;
-}
-
-.insight span{
-    color:#ea580c;
-    font-size:8px;
-    font-weight:bold;
-}
-
-.insight h3{
-    font-size:12px;
-    margin:5px 0;
-}
-
-.insight p{
-    color:#7c8797;
-    font-size:9px;
-    line-height:1.5;
-}
-
-.metric{
-    display:flex;
-    justify-content:space-between;
-    margin:0 20px;
-    padding:13px 0;
-    border-bottom:1px solid #f0f2f5;
-    font-size:9px;
-}
-
-.metric strong{
-    color:#2563eb;
-}
-
-
-/* ===== RESPONSIVE ===== */
-
-@media(max-width:1100px){
-
-    .stats{
-        grid-template-columns:repeat(2,1fr);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FulfillIQ | Smart Warehouse Operations & Fulfillment Control Tower</title>
+  <meta name="description" content="FulfillIQ is an enterprise AI-powered Smart Warehouse Operations and Order Fulfillment Control Tower. Autonomous decision intelligence, dynamic FEFO allocation, and bottleneck resolution.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#38bdf8',
+              blue: '#3b82f6',
+              indigo: '#6366f1',
+              emerald: '#10b981',
+              amber: '#f59e0b',
+              red: '#ef4444',
+              slate: '#0f172a'
+            }
+          }
+        }
+      }
     }
+  </script>
 
-    .bottom{
-        grid-template-columns:1fr 1fr;
-    }
-
-}
-
-@media(max-width:800px){
-
-    .sidebar{
-        display:none;
-    }
-
-    .main{
-        margin-left:0;
-    }
-
-    .grid,
-    .bottom{
-        grid-template-columns:1fr;
-    }
-
-}
-
-@media(max-width:600px){
-
-    .stats{
-        grid-template-columns:1fr;
-    }
-
-    .content{
-        padding:18px;
-    }
-
-    .topbar{
-        padding:0 18px;
-    }
-
-    .recommendation{
-        flex-direction:column;
-        align-items:flex-start;
-    }
-
-    .steps{
-        overflow-x:auto;
-        justify-content:flex-start;
-    }
-
-}
-
-</style>
+  <!-- Theme CSS -->
+  <link rel="stylesheet" href="css/fulfill-theme.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
 </head>
+<body class="bg-[#060911] text-slate-100 min-h-screen flex flex-col font-sans selection:bg-sky-500 selection:text-white">
 
+  <!-- Top App Navigation Bar -->
+  <header class="h-14 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md px-4 flex items-center justify-between sticky top-0 z-40">
+    
+    <!-- Brand & Facility Selector -->
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.dispatchEvent(new CustomEvent('NAVIGATE_TAB', { detail: { tab: 'tab-control-tower' } }))">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-sky-600 to-indigo-600 flex items-center justify-center text-white font-black text-sm shadow-md shadow-sky-500/20">
+          ⚡
+        </div>
+        <div class="flex flex-col">
+          <span class="font-extrabold text-sm tracking-tight text-white flex items-center gap-1.5">
+            Fulfill<span class="text-sky-400">IQ</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-sky-950 text-sky-300 border border-sky-800">CONTROL TOWER</span>
+          </span>
+        </div>
+      </div>
 
-<body>
+      <div class="h-5 w-px bg-slate-800 hidden sm:block"></div>
 
-<!-- SIDEBAR -->
+      <!-- Warehouse Facility Selector -->
+      <div class="hidden sm:flex items-center gap-1.5 text-xs text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-lg">
+        <span class="text-emerald-400">●</span>
+        <select class="bg-transparent text-slate-200 font-semibold focus:outline-none cursor-pointer">
+          <option value="FC-04">FC-04 (Chicago Central Metro)</option>
+          <option value="FC-02">FC-02 (Dallas Fulfillment Hub)</option>
+          <option value="FC-07">FC-07 (New Jersey Port Gateway)</option>
+        </select>
+      </div>
+    </div>
 
-<aside class="sidebar">
+    <!-- Judge Demo Presets Ribbon (Fast Interactive Testing) -->
+    <div class="hidden lg:flex items-center gap-1.5 bg-slate-900/80 border border-slate-800 px-2.5 py-1 rounded-full text-xs">
+      <span class="text-[11px] font-bold text-amber-400 font-mono mr-1">⚡ DEMO PRESETS:</span>
+      <button class="px-2.5 py-0.5 rounded-full bg-red-950/80 text-red-300 border border-red-800/80 hover:bg-red-900 transition font-medium text-[11px]" id="btnDemo1" title="Order #ORD-1042: 10 vs 7 units dilemma">
+        🎯 1. Shortage (10 vs 7)
+      </button>
+      <button class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition font-medium text-[11px]" id="btnDemo2" title="Flag missing item at Bin B-04">
+        ⚠️ 2. Missing Stock
+      </button>
+      <button class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition font-medium text-[11px]" id="btnDemo3" title="Quarantine damaged carton">
+        🚨 3. Damaged Box
+      </button>
+      <button class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition font-medium text-[11px]" id="btnDemo4" title="15m SLA crisis">
+        ⏳ 4. SLA Crisis
+      </button>
+      <button class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition font-medium text-[11px]" id="btnDemo5" title="Zone B congestion surge">
+        👷 5. Pick Backlog
+      </button>
+      <button class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition font-medium text-[11px]" id="btnDemo6" title="SKU-204 runout">
+        📦 6. Stockout Risk
+      </button>
+      <button class="px-2 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition font-mono text-[10.5px]" id="btnDemoResetAll" title="Reset dataset">
+        🔄 Reset
+      </button>
+    </div>
 
-    <div class="logo">
+    <!-- Global Search, Notifications & Operator Profile -->
+    <div class="flex items-center gap-3">
+      
+      <!-- Cmd+K Search Trigger -->
+      <button id="btnHeaderSearch" class="hidden sm:flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 text-xs px-3 py-1.5 rounded-lg transition">
+        <span>🔍 Search...</span>
+        <span class="font-mono text-[10px] bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800 text-slate-500">⌘K</span>
+      </button>
 
-        <div class="logo-icon">📦</div>
+      <!-- Notification Dropdown -->
+      <div class="relative">
+        <button id="btnNotificationDropdown" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-300 relative transition">
+          <span>🔔</span>
+          <span id="notifBadgeCount" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 text-white font-mono font-bold text-[9px] flex items-center justify-center">
+            2
+          </span>
+        </button>
 
-        <div>
-            <h2>WareSmart</h2>
-            <p>Smart Warehouse AI</p>
+        <!-- Dropdown Card -->
+        <div id="notificationDropdown" class="hidden absolute right-0 mt-2 w-80 bg-slate-950 border border-slate-800 rounded-2xl shadow-2xl p-3 z-50 space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold text-white border-b border-slate-800 pb-2">
+            <span>Operational Alerts</span>
+            <span class="text-[10px] font-mono text-sky-400">LIVE FEED</span>
+          </div>
+          <div class="space-y-1.5" id="notifDropdownList">
+            <!-- Dynamic alerts -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Operator Profile -->
+      <div class="flex items-center gap-2.5 pl-2 border-l border-slate-800">
+        <div class="w-7 h-7 rounded-full bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-bold text-xs flex items-center justify-center">
+          SV
+        </div>
+        <div class="hidden md:flex flex-col text-left">
+          <span class="text-xs font-bold text-white leading-tight">Sarah Vance</span>
+          <span class="text-[10px] text-slate-400 leading-tight">Ops Director</span>
+        </div>
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- Main Body Layout: Sidebar + Viewport -->
+  <div class="flex-1 flex overflow-hidden">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="w-60 border-r border-slate-800/80 bg-slate-950/60 p-3.5 flex flex-col justify-between hidden md:flex shrink-0">
+      
+      <div class="space-y-1">
+        <div class="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider px-2.5 py-1">
+          OPERATIONAL SUITE
         </div>
 
-    </div>
+        <button class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold border border-transparent bg-sky-500/10 text-sky-400 border-sky-500/40 transition text-left" data-tab-target="tab-control-tower">
+          <span class="text-base">🏢</span>
+          <span>Control Tower</span>
+        </button>
 
+        <button class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold border border-transparent text-slate-400 hover:bg-slate-800/50 hover:text-white transition text-left" data-tab-target="tab-orders">
+          <span class="text-base">🛒</span>
+          <span>Orders Management</span>
+        </button>
 
-    <div class="menu">
+        <button class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold border border-transparent text-slate-400 hover:bg-slate-800/50 hover:text-white transition text-left" data-tab-target="tab-inventory">
+          <span class="text-base">📦</span>
+          <span>Inventory Intelligence</span>
+        </button>
 
-        <div class="menu-title">OVERVIEW</div>
+        <button class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold border border-transparent text-slate-400 hover:bg-slate-800/50 hover:text-white transition text-left" data-tab-target="tab-picking">
+          <span class="text-base">👷</span>
+          <span>Picking & Route TSP</span>
+        </button>
 
-        <a href="#" class="active">
-            📊 Dashboard
-        </a>
+        <button class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold border border-transparent text-slate-400 hover:bg-slate-800/50 hover:text-white transition text-left" data-tab-target="tab-packing">
+          <span class="text-base">📦</span>
+          <span>Packing & QC Scale</span>
+        </button>
 
-        <a href="#inventory">
-            📦 Inventory
-        </a>
+        <button class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold border border-transparent text-slate-400 hover:bg-slate-800/50 hover:text-white transition text-left" data-tab-target="tab-exceptions">
+          <span class="text-base">⚠️</span>
+          <span>Exception Center</span>
+        </button>
 
-        <a href="#orders">
-            🛒 Orders
-            <span>24</span>
-        </a>
+        <button class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold border border-transparent text-slate-400 hover:bg-slate-800/50 hover:text-white transition text-left" data-tab-target="tab-dispatch">
+          <span class="text-base">🚚</span>
+          <span>Dispatch & Manifest</span>
+        </button>
 
-
-        <div class="menu-title">FULFILLMENT</div>
-
-        <a href="#picking">
-            👷 Picking
-        </a>
-
-        <a href="#packing">
-            📦 Packing
-        </a>
-
-        <a href="#dispatch">
-            🚚 Dispatch
-        </a>
-
-
-        <div class="menu-title">CONTROL CENTER</div>
-
-        <a href="#exceptions">
-            ⚠️ Exceptions
-            <span class="red">7</span>
-        </a>
-
-        <a href="#analytics">
-            📈 Analytics
-        </a>
-
-    </div>
-
-
-    <div class="online">
-        <i></i>
-        Warehouse Online
-    </div>
-
-</aside>
-
-
-<!-- MAIN -->
-
-<main class="main">
-
-
-    <!-- HEADER -->
-
-    <header class="topbar">
-
-        <div>
-            <h1>Warehouse Operations</h1>
-
-            <p>
-                Smart inventory & order fulfillment platform
-            </p>
+        <div class="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider px-2.5 pt-4 pb-1">
+          INTELLIGENCE & AUDIT
         </div>
 
-
-        <div class="user">
-
-            <div class="avatar">
-                WM
-            </div>
-
-            <div>
-                <strong>Warehouse Manager</strong>
-                <small>Operations Admin</small>
-            </div>
-
-        </div>
-
-    </header>
-
-
-    <div class="content">
-
-
-        <!-- STATS -->
-
-        <section class="stats">
-
-            <div class="stat">
-
-                <div class="stat-icon blue">
-                    📦
-                </div>
-
-                <div>
-                    <p>Total Inventory</p>
-                    <h2>12,480</h2>
-                    <small class="green-text">
-                        ↑ 8.4% this week
-                    </small>
-                </div>
-
-            </div>
-
-
-            <div class="stat">
-
-                <div class="stat-icon purple">
-                    🛒
-                </div>
-
-                <div>
-                    <p>Active Orders</p>
-                    <h2>248</h2>
-                    <small>
-                        32 urgent orders
-                    </small>
-                </div>
-
-            </div>
-
-
-            <div class="stat">
-
-                <div class="stat-icon orange">
-                    👷
-                </div>
-
-                <div>
-                    <p>Pending Picking</p>
-                    <h2>67</h2>
-                    <small class="orange-text">
-                        12 delayed
-                    </small>
-                </div>
-
-            </div>
-
-
-            <div class="stat">
-
-                <div class="stat-icon red">
-                    ⚠️
-                </div>
-
-                <div>
-                    <p>Stock Alerts</p>
-                    <h2>18</h2>
-                    <small class="red-text">
-                        5 critical
-                    </small>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- SMART DECISION -->
-
-        <section class="decision">
-
-            <div class="decision-header">
-
-                <div class="decision-title">
-
-                    <div class="ai">
-                        ✨
-                    </div>
-
-                    <div>
-                        <h3>Smart Decision Engine</h3>
-                        <p>Exception → Decision → Resolution</p>
-                    </div>
-
-                </div>
-
-                <div class="live">
-                    ● LIVE
-                </div>
-
-            </div>
-
-
-            <div class="decision-body">
-
-                <div class="warning-label">
-                    ⚠ INVENTORY ALLOCATION CONFLICT
-                </div>
-
-                <h3>
-                    Urgent Order #ORD-1042 requires
-                    <strong>10 units</strong>
-                </h3>
-
-                <p>
-                    Available stock:
-                    <strong>7 units</strong>
-                    &nbsp; | &nbsp;
-                    Lower priority order:
-                    <strong>#ORD-1048</strong>
-                    requires 5 units
-                </p>
-
-
-                <div class="recommendation">
-
-                    <div class="idea">
-                        💡
-                    </div>
-
-                    <div class="recommendation-text">
-
-                        <span>RECOMMENDED ACTION</span>
-
-                        <h4>
-                            Prioritize urgent order #ORD-1042
-                        </h4>
-
-                        <p>
-                            Allocate 7 available units to the urgent order,
-                            hold the lower-priority order and trigger
-                            reorder for 8 units.
-                        </p>
-
-                    </div>
-
-                    <button class="btn">
-                        Apply Decision
-                    </button>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ORDERS + ALERTS -->
-
-        <section class="grid">
-
-
-            <div class="card" id="orders">
-
-                <div class="card-header">
-
-                    <div>
-                        <h3>Order Management</h3>
-                        <p>Latest fulfillment activity</p>
-                    </div>
-
-                    <span class="view">
-                        View All →
-                    </span>
-
-                </div>
-
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>ORDER</th>
-                            <th>CUSTOMER</th>
-                            <th>PRIORITY</th>
-                            <th>STATUS</th>
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-                        <tr>
-                            <td><strong>#ORD-1042</strong></td>
-                            <td>TechWorld</td>
-                            <td>
-                                <span class="priority urgent">
-                                    URGENT
-                                </span>
-                            </td>
-                            <td>
-                                <span class="status picking">
-                                    Picking
-                                </span>
-                            </td>
-                        </tr>
-
-
-                        <tr>
-                            <td><strong>#ORD-1043</strong></td>
-                            <td>Nova Retail</td>
-                            <td>
-                                <span class="priority high">
-                                    HIGH
-                                </span>
-                            </td>
-                            <td>
-                                <span class="status packed">
-                                    Packed
-                                </span>
-                            </td>
-                        </tr>
-
-
-                        <tr>
-                            <td><strong>#ORD-1044</strong></td>
-                            <td>Global Mart</td>
-                            <td>
-                                <span class="priority normal">
-                                    NORMAL
-                                </span>
-                            </td>
-                            <td>
-                                <span class="status pending">
-                                    Pending
-                                </span>
-                            </td>
-                        </tr>
-
-
-                        <tr>
-                            <td><strong>#ORD-1045</strong></td>
-                            <td>City Stores</td>
-                            <td>
-                                <span class="priority high">
-                                    HIGH
-                                </span>
-                            </td>
-                            <td>
-                                <span class="status shipped">
-                                    Shipped
-                                </span>
-                            </td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-
-            <!-- ALERTS -->
-
-            <div class="card">
-
-                <div class="card-header">
-
-                    <div>
-                        <h3>Critical Alerts</h3>
-                        <p>Requires attention</p>
-                    </div>
-
-                    <span class="red-text">7</span>
-
-                </div>
-
-
-                <div class="alert">
-
-                    <div class="alert-icon alert-red">
-                        ⚠️
-                    </div>
-
-                    <div>
-                        <h4>Low Stock</h4>
-                        <p>Wireless Mouse · 4 units left</p>
-                    </div>
-
-                </div>
-
-
-                <div class="alert">
-
-                    <div class="alert-icon alert-orange">
-                        ⏱
-                    </div>
-
-                    <div>
-                        <h4>Picking Delayed</h4>
-                        <p>Zone B · 12 orders waiting</p>
-                    </div>
-
-                </div>
-
-
-                <div class="alert">
-
-                    <div class="alert-icon alert-yellow">
-                        📦
-                    </div>
-
-                    <div>
-                        <h4>Damaged Item</h4>
-                        <p>Order #ORD-1039 · 2 items</p>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- FULFILLMENT WORKFLOW -->
-
-        <section class="card workflow">
-
-            <div class="card-header">
-
-                <div>
-                    <h3>Order Fulfillment Lifecycle</h3>
-                    <p>
-                        Order Created → Allocation → Picking →
-                        Packing → Quality Check → Dispatch
-                    </p>
-                </div>
-
-                <span class="view">
-                    78% Complete
-                </span>
-
-            </div>
-
-
-            <div class="steps">
-
-
-                <div class="step done">
-
-                    <div class="step-circle">
-                        ✓
-                    </div>
-
-                    <span>Order Created</span>
-
-                </div>
-
-
-                <div class="line done"></div>
-
-
-                <div class="step done">
-
-                    <div class="step-circle">
-                        ✓
-                    </div>
-
-                    <span>Allocated</span>
-
-                </div>
-
-
-                <div class="line done"></div>
-
-
-                <div class="step active">
-
-                    <div class="step-circle">
-                        👷
-                    </div>
-
-                    <span>Picking</span>
-
-                </div>
-
-
-                <div class="line"></div>
-
-
-                <div class="step">
-
-                    <div class="step-circle">
-                        📦
-                    </div>
-
-                    <span>Packing</span>
-
-                </div>
-
-
-                <div class="line"></div>
-
-
-                <div class="step">
-
-                    <div class="step-circle">
-                        ✓
-                    </div>
-
-                    <span>Quality Check</span>
-
-                </div>
-
-
-                <div class="line"></div>
-
-
-                <div class="step">
-
-                    <div class="step-circle">
-                        🚚
-                    </div>
-
-                    <span>Dispatch</span>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- BOTTOM -->
-
-        <section class="bottom">
-
-
-            <!-- INVENTORY -->
-
-            <div class="card">
-
-                <div class="card-header">
-
-                    <div>
-                        <h3>Inventory Health</h3>
-                        <p>Stock monitoring</p>
-                    </div>
-
-                    📦
-
-                </div>
-
-
-                <div class="health">
-
-                    <div class="health-row">
-                        <span>Healthy Stock</span>
-                        <strong>76%</strong>
-                    </div>
-
-                    <div class="bar">
-                        <div class="green-bar"
-                             style="width:76%"></div>
-                    </div>
-
-
-                    <div class="health-row">
-                        <span>Low Stock</span>
-                        <strong>18%</strong>
-                    </div>
-
-                    <div class="bar">
-                        <div class="orange-bar"
-                             style="width:18%"></div>
-                    </div>
-
-
-                    <div class="health-row">
-                        <span>Out of Stock</span>
-                        <strong>6%</strong>
-                    </div>
-
-                    <div class="bar">
-                        <div class="red-bar"
-                             style="width:6%"></div>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- BOTTLENECK -->
-
-            <div class="card">
-
-                <div class="card-header">
-
-                    <div>
-                        <h3>Operational Insight</h3>
-                        <p>Bottleneck identification</p>
-                    </div>
-
-                    📈
-
-                </div>
-
-
-                <div class="insight">
-
-                    <span>
-                        ⚠ BOTTLENECK DETECTED
-                    </span>
-
-                    <h3>
-                        Zone B Picking
-                    </h3>
-
-                    <p>
-                        Zone B is operating at
-                        <strong>92%</strong> capacity.
-                    </p>
-
-                    <p>
-                        Recommendation:
-                        Move 12 orders to Zone C.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- PERFORMANCE -->
-
-            <div class="card">
-
-                <div class="card-header">
-
-                    <div>
-                        <h3>Today's Performance</h3>
-                        <p>Operational analytics</p>
-                    </div>
-
-                    📊
-
-                </div>
-
-
-                <div class="metric">
-                    <span>Fulfillment Rate</span>
-                    <strong>94.6%</strong>
-                </div>
-
-                <div class="metric">
-                    <span>Inventory Accuracy</span>
-                    <strong>98.7%</strong>
-                </div>
-
-                <div class="metric">
-                    <span>On-Time Dispatch</span>
-                    <strong>96.2%</strong>
-                </div>
-
-            </div>
-
-
-        </section>
+        <button class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold border border-transparent text-slate-400 hover:bg-slate-800/50 hover:text-white transition text-left" data-tab-target="tab-analytics">
+          <span class="text-base">📊</span>
+          <span>Bottleneck Analytics</span>
+        </button>
+
+        <button class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold border border-transparent text-slate-400 hover:bg-slate-800/50 hover:text-white transition text-left" data-tab-target="tab-decision-center">
+          <span class="text-base">🧠</span>
+          <span>Decision Center</span>
+        </button>
+
+      </div>
+
+      <!-- Quick Action Footnote -->
+      <div class="p-3 bg-slate-900/80 border border-slate-800 rounded-xl space-y-2">
+        <div class="text-[11px] font-semibold text-slate-300">Quick Simulation</div>
+        <button class="w-full py-1.5 bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs rounded-lg transition" id="btnOpenNewOrderModal">
+          + Ingest New Order
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- Main Viewport Panel Container -->
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+      
+      <!-- 1. Control Tower -->
+      <div id="view-control-tower" class="view-panel"></div>
+
+      <!-- 2. Orders -->
+      <div id="view-orders" class="view-panel hidden"></div>
+
+      <!-- 3. Inventory -->
+      <div id="view-inventory" class="view-panel hidden"></div>
+
+      <!-- 4. Picking -->
+      <div id="view-picking" class="view-panel hidden"></div>
+
+      <!-- 5. Packing & QC -->
+      <div id="view-packing" class="view-panel hidden"></div>
+
+      <!-- 6. Exceptions -->
+      <div id="view-exceptions" class="view-panel hidden"></div>
+
+      <!-- 7. Dispatch -->
+      <div id="view-dispatch" class="view-panel hidden"></div>
+
+      <!-- 8. Analytics -->
+      <div id="view-analytics" class="view-panel hidden"></div>
+
+      <!-- 9. Decision Center -->
+      <div id="view-decision-center" class="view-panel hidden"></div>
+
+    </main>
+
+  </div>
+
+  <!-- Global Modal Dialog (Used for Allocation Scenarios, Order Drawer, Thermal Labels, and Ingestions) -->
+  <div id="globalModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden justify-center items-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl max-h-[90vh] shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+      
+      <!-- Modal Header -->
+      <div class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+        <h3 id="globalModalTitle" class="text-sm font-bold text-white flex items-center gap-2">
+          Modal Dialog
+        </h3>
+        <button id="globalModalClose" class="text-slate-400 hover:text-white text-lg px-2 py-1">&times;</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="globalModalBody" class="p-5 overflow-y-auto flex-1">
+        <!-- Injected dynamically -->
+      </div>
 
     </div>
+  </div>
 
-</main>
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-6 left-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
+  <!-- Application Entry Point -->
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
